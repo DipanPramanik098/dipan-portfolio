@@ -41,7 +41,7 @@ export const personal = {
 
     // Portfolio Assets
     profileImage: "",
-    resume: "",
+    resume: "/resume/Dipan-Pramanik-Resume.pdf",
     introVideo: "",
 
     // Availability
