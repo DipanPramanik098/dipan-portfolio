@@ -96,7 +96,7 @@ function Hero() {
               className="hero-title mt-4 text-heading"
             >
               {personal.firstName}{" "}
-              <span className="hero-gradient-text">{personal.lastName}</span>
+              <span className="gradient-text">{personal.lastName}</span>
             </Motion.h1>
 
             {/* Animated Professional Roles */}

@@ -1,0 +1,20 @@
+ src/App.jsx                                 |  14 [32m++[m[31m-[m
+ src/components/common/CurrentlyLearning.jsx | 100 [32m++++++++++++++++[m
+ src/components/common/PersonalInfo.jsx      | 149 [32m+++++++++++++++++++++++[m
+ src/components/common/Reveal.jsx            |  53 [32m++++++++[m
+ src/components/common/SectionHeading.jsx    |  84 [32m+++++++++++++[m
+ src/components/common/Statistics.jsx        |  30 [32m+++++[m
+ src/components/sections/About.jsx           | 179 [32m++++++++++++++++++++++++++++[m
+ src/components/sections/Hero.jsx            |   2 [32m+[m[31m-[m
+ src/components/ui/InterestCard.jsx          |  75 [32m++++++++++++[m
+ src/components/ui/IntroVideoButton.jsx      | 151 [32m+++++++++++++++++++++++[m
+ src/components/ui/ProfileImage.jsx          |   2 [32m+[m[31m-[m
+ src/components/ui/StatCard.jsx              |  95 [32m+++++++++++++++[m
+ src/components/ui/VideoModal.jsx            | 177 [32m+++++++++++++++++++++++++++[m
+ src/data/interests.js                       |  72 [32m+++++++++++[m
+ src/data/personal.js                        | 142 [32m++++++++++++++++++++[m[31m--[m
+ src/data/statistics.js                      |  59 [32m+++++++++[m
+ src/hooks/useCountUp.js                     |  74 [32m++++++++++++[m
+ src/index.css                               |  35 [32m++++++[m
+ src/utils/video.js                          |  74 [32m++++++++++++[m
+ 19 files changed, 1554 insertions(+), 13 deletions(-)

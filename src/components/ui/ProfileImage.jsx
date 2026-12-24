@@ -112,7 +112,7 @@ function ProfileImage() {
             ) : (
               <span
                 className="
-                  hero-gradient-text
+                  gradient-text
                   font-heading
                   text-7xl
                   font-bold
