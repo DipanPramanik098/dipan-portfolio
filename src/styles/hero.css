@@ -1,0 +1,209 @@
+/* Hero Background Grid */
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+
+  background-size: 60px 60px;
+
+  opacity: 0.35;
+
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+
+  pointer-events: none;
+}
+
+/* Primary Violet Glow */
+
+.hero-glow-primary {
+  position: absolute;
+
+  top: -15%;
+  left: -10%;
+
+  width: 550px;
+  height: 550px;
+
+  background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+
+  opacity: 0.12;
+
+  pointer-events: none;
+}
+
+/* Secondary Cyan Glow */
+
+.hero-glow-secondary {
+  position: absolute;
+
+  bottom: -15%;
+  right: -10%;
+
+  width: 600px;
+  height: 600px;
+
+  background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+
+  opacity: 0.09;
+
+  pointer-events: none;
+}
+
+/* Light Theme Adjustments */
+
+:root[data-theme="light"] .hero-glow-primary {
+  opacity: 0.08;
+}
+
+:root[data-theme="light"] .hero-glow-secondary {
+  opacity: 0.07;
+}
+
+/* Mobile Adjustments */
+
+@media (max-width: 768px) {
+  .hero-grid {
+    background-size: 40px 40px;
+  }
+
+  .hero-glow-primary,
+  .hero-glow-secondary {
+    width: 350px;
+    height: 350px;
+  }
+}
+
+/* ================================
+   Hero Name Typography
+================================ */
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+/* Gradient Text */
+
+.hero-gradient-text {
+  display: inline-block;
+
+  color: var(--primary);
+
+  background-image: linear-gradient(
+    110deg,
+    var(--gradient-start) 0%,
+    var(--gradient-middle) 50%,
+    var(--gradient-end) 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Accessibility */
+
+@media (forced-colors: active) {
+  .hero-gradient-text {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ================================
+   Typewriter Cursor
+================================ */
+
+.typewriter-cursor {
+  display: inline-block;
+
+  width: 3px;
+  height: 1em;
+
+  margin-left: 5px;
+
+  background-color: var(--secondary);
+
+  vertical-align: -0.1em;
+
+  border-radius: 2px;
+
+  animation: cursor-blink 0.8s step-end infinite;
+}
+
+/* Cursor Animation */
+
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Reduced Motion Support */
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+  }
+}
+
+/* ================================
+   Scroll Indicator
+================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-wheel {
+    animation: scroll-wheel 1.8s ease-in-out infinite;
+  }
+
+  .scroll-arrow {
+    animation: scroll-arrow 1.8s ease-in-out infinite;
+  }
+}
+
+/* Mouse Wheel Animation */
+
+@keyframes scroll-wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Down Arrow Animation */
+
+@keyframes scroll-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}

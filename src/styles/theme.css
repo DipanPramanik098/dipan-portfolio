@@ -21,6 +21,12 @@
 
   /* Border Colors */
   --border-color: #1e293b;
+
+  /* Hero Name Gradient */
+
+  --gradient-start: #a78bfa;
+  --gradient-middle: #818cf8;
+  --gradient-end: #22d3ee;
 }
 
 /* ================================
@@ -46,4 +52,10 @@
 
   /* Border Colors */
   --border-color: #e2e8f0;
+
+  /* Hero Name Gradient */
+
+  --gradient-start: #7c3aed;
+  --gradient-middle: #4f46e5;
+  --gradient-end: #0e7490;
 }

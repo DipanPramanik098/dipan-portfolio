@@ -7,7 +7,7 @@ export const personal = {
     title: "Full Stack Developer",
 
     roles: [
-        "Full Stack Developer",
+        "MERN Stack Developer",
         "Problem Solver",
         "AI Engineering Enthusiast",
         "DSA Enthusiast",
@@ -17,8 +17,32 @@ export const personal = {
     tagline: "Multithreading my thoughts — still no deadlocks.",
 
     // Short Introduction
-    shortBio:
-        "I build modern web applications, solve algorithmic problems, and explore artificial intelligence.",
+    shortBio: [
+        {
+            text: "I build full-stack web applications with the ",
+        },
+        {
+            text: "MERN stack",
+            highlight: "primary",
+        },
+        {
+            text: ", solve algorithmic problems in ",
+        },
+        {
+            text: "Java",
+            highlight: "secondary",
+        },
+        {
+            text: ", and explore ",
+        },
+        {
+            text: "AI Engineering",
+            highlight: "primary",
+        },
+        {
+            text: " through hands-on projects.",
+        },
+    ],
 
     // About Me
     about: [
@@ -40,7 +64,7 @@ export const personal = {
     email: "myselfdipan6@gmail.com",
 
     // Portfolio Assets
-    profileImage: "",
+    profileImage: "/images/profile.webp",
     resume: "/resume/Dipan-Pramanik-Resume.pdf",
     introVideo: "",
 
