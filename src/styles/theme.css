@@ -1,0 +1,49 @@
+/* ================================
+   Dark Theme - Default
+================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Background Colors */
+  --bg-primary: #080b12;
+  --bg-secondary: #0f1420;
+  --bg-card: #111827;
+
+  /* Brand Colors */
+  --primary: #a78bfa;
+  --secondary: #22d3ee;
+
+  /* Text Colors */
+  --text-heading: #f8fafc;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Border Colors */
+  --border-color: #1e293b;
+}
+
+/* ================================
+   Light Theme
+================================ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Background Colors */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+
+  /* Brand Colors */
+  --primary: #7c3aed;
+  --secondary: #0e7490;
+
+  /* Text Colors */
+  --text-heading: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+
+  /* Border Colors */
+  --border-color: #e2e8f0;
+}
