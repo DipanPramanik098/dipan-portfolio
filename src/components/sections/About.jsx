@@ -11,7 +11,7 @@ import Statistics from "../common/Statistics";
 import IntroVideoButton from "../ui/IntroVideoButton";
 import Reveal from "../common/Reveal";
 
-function About() {
+function About({ stats }) {
   return (
     <section
       id="about"
@@ -169,7 +169,10 @@ xl:gap-16
         {/* Dynamic Statistics */}
 
         <Reveal direction="up" className="mt-10 md:mt-12">
-          <Statistics />
+          <Statistics
+            repositories={stats.github?.data?.repositories}
+            problemsSolved={stats.leetcode?.data?.counts?.All}
+          />
         </Reveal>
       </div>
     </section>

@@ -1,3 +1,5 @@
+import Coding from "./components/sections/Coding";
+import useCoding from "./hooks/useCoding";
 import useTheme from "./hooks/useTheme";
 
 import Navbar from "./components/layout/Navbar";
@@ -9,10 +11,12 @@ import Projects from "./components/sections/Projects";
 
 import { navigationLinks } from "./data/navigation";
 
-const completedSections = ["home", "about", "skills", "projects"];
+const completedSections = ["home", "about", "skills", "projects", "coding"];
 
 function App() {
   const { theme, toggleTheme } = useTheme();
+
+  const { stats, retry } = useCoding();
 
   const temporarySections = navigationLinks.filter(
     (link) => link.visible && !completedSections.includes(link.id)
@@ -29,13 +33,15 @@ function App() {
         <Hero />
 
         {/* About Section */}
-        <About />
+        <About stats={stats} />
 
         {/* Skills Section */}
         <Skills />
 
         {/* Projects Section */}
         <Projects />
+
+        <Coding stats={stats} retry={retry} />
 
         {/* Temporary Sections */}
         {temporarySections.map((section, index) => (
