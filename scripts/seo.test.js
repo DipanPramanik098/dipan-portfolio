@@ -31,3 +31,16 @@ test("Only a public HTTPS site root can be configured", () => {
   for (const SITE_URL of ["http://bad.example", "https://localhost", "https://me.example/blog"])
     assert.throws(() => siteOrigin({ SITE_URL }));
 });
+
+test("Preload responsive portrait candidates without fetching a second full-size image", async () => {
+  const { existsSync } = await import("node:fs");
+  const { head } = metadata(production, true);
+  const preload = head.match(/<link rel="preload" as="image"[^>]*>/)?.[0];
+  assert.ok(preload?.includes("imagesizes="));
+  assert.ok(!preload.includes(" href="));
+  const files = preload.match(/imagesrcset="([^"]+)"/)[1].split(", ");
+  for (const entry of files) {
+    const [path] = entry.split(" ");
+    assert.ok(existsSync("public" + path), path);
+  }
+});

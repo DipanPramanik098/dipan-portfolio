@@ -1,3 +1,4 @@
+import { portraitSizes, portraitSources } from "../src/data/portrait.js";
 import { personal } from "../src/data/personal.js";
 import { socialLinks } from "../src/data/socialLinks.js";
 import { getActiveProfiles, getProfileUrl } from "../src/data/codingProfiles.js";
@@ -50,6 +51,10 @@ export function metadata(env, building) {
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
     `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`,
   ];
+  const sources = portraitSources(personal.profileImage);
+  if (sources) {
+    head.push(`<link rel="preload" as="image" imagesrcset="${sources}" imagesizes="${portraitSizes}" fetchpriority="high">`);
+  }
   if (home) {
     const preview = origin + "/images/share.jpg";
     head.push(

@@ -138,7 +138,7 @@ function Panel({ profile, result, retry }) {
   const Content = profile.id === "github" ? GitHubPanel : LeetCodePanel;
   return (
     <article className="flex min-w-0 flex-col rounded-3xl border border-default bg-card p-5 sm:p-7">
-      <ProfileLink profile={profile} />
+      <h3><ProfileLink profile={profile} /></h3>
       {data ? <Content data={data} /> : !failed && (
         <div role="status" className="my-6 grid grid-cols-2 gap-3 motion-safe:animate-pulse">
           <span className="sr-only">Loading {profile.name} statistics</span>

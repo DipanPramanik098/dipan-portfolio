@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { portraitSizes, portraitSources } from "../../data/portrait";
 import { personal } from "../../data/personal";
 import FloatingTech from "./FloatingTech";
 
 function ProfileImage() {
   const [failedImage, setFailedImage] = useState(null);
 
+  const sources = portraitSources(personal.profileImage);
   const fullName = `${personal.firstName} ${personal.lastName}`;
 
   const initials = `${personal.firstName[0]}${personal.lastName[0]}`;
@@ -92,6 +94,8 @@ function ProfileImage() {
           >
             {hasImage ? (
               <img
+                srcSet={sources}
+                sizes={sources ? portraitSizes : undefined}
                 src={personal.profileImage}
                 alt={fullName}
                 width={800}

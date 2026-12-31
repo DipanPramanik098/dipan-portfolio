@@ -44,7 +44,7 @@ function ResumeButton() {
       >
         <FileText size={17} aria-hidden="true" />
 
-        <span>Resume</span>
+        <span className="text-heading">Resume</span>
       </a>
 
       {/* Divider */}
