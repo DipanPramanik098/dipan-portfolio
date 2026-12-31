@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "validate": "node scripts/validateData.js && node scripts/validateNotes.js && node scripts/validateProjects.js",
-    "check": "npm run lint && npm run validate && npm run build"
+    "links": "node scripts/checkLinks.js",
+    "test": "node --test scripts/coding.test.js scripts/contact.test.js scripts/seo.test.js",
+    "check": "npm run lint && npm run validate && npm run links && npm test && npm run build"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

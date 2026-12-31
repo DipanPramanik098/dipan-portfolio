@@ -4,23 +4,14 @@ function useScrollLock(isLocked) {
     useEffect(() => {
         if (!isLocked) return;
 
-        // Save previous overflow values
-        const previousBodyOverflow = document.body.style.overflow;
+        // Lock only the viewport. Setting overflow on body too creates
+        // a separate scroll container that pulls the sticky navbar offscreen.
+        const root = document.documentElement;
+        const previousOverflow = root.style.overflow;
+        root.style.overflow = "hidden";
 
-        const previousHtmlOverflow =
-            document.documentElement.style.overflow;
-
-        // Disable background scrolling
-        document.body.style.overflow = "hidden";
-
-        document.documentElement.style.overflow = "hidden";
-
-        // Restore previous styles
         return () => {
-            document.body.style.overflow = previousBodyOverflow;
-
-            document.documentElement.style.overflow =
-                previousHtmlOverflow;
+            root.style.overflow = previousOverflow;
         };
     }, [isLocked]);
 }

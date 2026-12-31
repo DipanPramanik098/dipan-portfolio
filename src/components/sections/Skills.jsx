@@ -17,6 +17,9 @@ function Skills() {
   // Expanded Categories State
 
   const [expandedCategories, setExpandedCategories] = useState(["programming"]);
+  // Track collapsed categories during search
+  const [collapsedSearchCategories, setCollapsedSearchCategories] = useState([]);
+
   // Currently selected skill filter
   const [activeFilter, setActiveFilter] = useState("all");
   // Skill search
@@ -60,9 +63,6 @@ function Skills() {
   // Check whether all visible categories are expanded
   const isAllExpanded =
     visibleCategoryIds.length > 0 && expandedCount === visibleCategoryIds.length;
-  // Track collapsed categories during search
-  const [collapsedSearchCategories, setCollapsedSearchCategories] = useState([]);
-
   // Toggle Individual Category
 
   const toggleCategory = (categoryId) => {
@@ -124,17 +124,7 @@ function Skills() {
   const totalNotes = Object.values(notes).flat().length;
 
   return (
-    <section
-      id="skills"
-      className="
-        section-padding
-        relative
-        overflow-hidden
-        border-t
-        border-default
-        bg-background
-      "
-    >
+    <>
       <div className="container-custom">
         {/* Section Heading */}
 
@@ -451,7 +441,7 @@ function Skills() {
           </div>
         )}
       </div>
-    </section>
+    </>
   );
 }
 

@@ -145,7 +145,7 @@ function SkillCategory({ category, isExpanded, onToggle }) {
         xl:grid-cols-5
     "
             >
-              {category.skills.map((skill) => (
+              {isExpanded && category.skills.map((skill) => (
                 <SkillCard key={skill.id} skill={skill} />
               ))}
             </div>

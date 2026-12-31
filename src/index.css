@@ -1,12 +1,6 @@
 @import "tailwindcss";
 @import "./styles/theme.css";
 
-* {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
 img {
   -webkit-user-drag: none;
   user-drag: none;
@@ -109,6 +103,17 @@ img {
     outline-offset: 4px;
   }
 }
+
+/* One sticky-header offset for every fragment link. */
+main > section[id] { scroll-margin-top: 0; }
+main:focus { outline: none; }
+.skip-content {
+  position: fixed; z-index: 100; left: 1rem; top: 1rem;
+  transform: translateY(-180%); padding: .8rem 1rem;
+  color: var(--bg-primary); background: var(--primary);
+  border-radius: .75rem; font-weight: 700;
+}
+.skip-content:focus { transform: none; }
 
 /* Custom Scrollbar */
 

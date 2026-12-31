@@ -32,16 +32,7 @@ function Projects() {
   const featuredCount = getFeaturedProjects().length;
 
   return (
-    <section
-      id="projects"
-      aria-labelledby="projects-heading"
-      className="
-                section-padding relative
-                scroll-mt-20
-                border-t border-default
-                bg-surface
-            "
-    >
+    <>
       <div className="container-custom">
         {/* Section Heading */}
         <Reveal>
@@ -273,7 +264,7 @@ function Projects() {
           <ProjectModal key={selectedProject.id} project={selectedProject} onClose={closeProject} />
         </Suspense>
       )}
-    </section>
+    </>
   );
 }
 

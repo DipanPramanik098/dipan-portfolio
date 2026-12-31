@@ -4,7 +4,7 @@ function ScrollIndicator({ href = "#about" }) {
   return (
     <a
       href={href}
-      aria-label="Scroll to About section"
+      aria-label="Scroll to explore the About section"
       className="
         group
         inline-flex

@@ -68,7 +68,7 @@ function PersonalInfo() {
   const visibleInformation = information.filter((item) => item.value?.trim());
 
   return (
-    <dl
+    <ul
       className="
         grid
         grid-cols-1
@@ -88,7 +88,7 @@ function PersonalInfo() {
         const Icon = item.icon;
 
         return (
-          <div
+          <li
             key={item.id}
             className="
               group
@@ -119,7 +119,7 @@ function PersonalInfo() {
 
             {/* Information */}
 
-            <div className="min-w-0">
+            <dl className="min-w-0">
               <dt className="mb-1 text-sm text-muted">{item.label}</dt>
 
               <dd className="wrap-anywhere text-sm font-medium text-heading sm:text-base">
@@ -138,11 +138,11 @@ function PersonalInfo() {
                   <span>{item.value}</span>
                 )}
               </dd>
-            </div>
-          </div>
+            </dl>
+          </li>
         );
       })}
-    </dl>
+    </ul>
   );
 }
 

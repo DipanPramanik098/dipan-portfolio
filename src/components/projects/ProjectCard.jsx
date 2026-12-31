@@ -109,7 +109,7 @@ function ProjectCard({ project, onOpen }) {
             type="button"
             onClick={() => onOpen(project)}
             aria-haspopup="dialog"
-            aria-label={`View details of ${project.title}`}
+            aria-label={`View Project Details for ${project.title}`}
             className="
                             inline-flex w-full
                             cursor-pointer items-center

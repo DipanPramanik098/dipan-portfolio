@@ -7,7 +7,7 @@ function Logo({ onClick }) {
     <a
       href="#home"
       onClick={onClick}
-      aria-label={`${personal.firstName} ${personal.lastName} - Home`}
+      aria-label={`<${initials} /> ${personal.firstName} ${personal.lastName} - Home`}
       className="
         group
         inline-flex

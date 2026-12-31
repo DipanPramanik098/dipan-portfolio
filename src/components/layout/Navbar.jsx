@@ -54,10 +54,12 @@ function Navbar({ theme, toggleTheme }) {
       }
     }
 
+    document.addEventListener("focusin", handleOutsideClick);
     document.addEventListener("pointerdown", handleOutsideClick);
     document.addEventListener("keydown", handleEscapeKey);
 
     return () => {
+      document.removeEventListener("focusin", handleOutsideClick);
       document.removeEventListener("pointerdown", handleOutsideClick);
       document.removeEventListener("keydown", handleEscapeKey);
     };

@@ -8,9 +8,12 @@ import useTheme from "./hooks/useTheme";
 import Navbar from "./components/layout/Navbar";
 
 import Hero from "./components/sections/Hero";
-import About from "./components/sections/About";
-import Skills from "./components/sections/Skills";
-import Projects from "./components/sections/Projects";
+import ReadingProgress from "./components/layout/ReadingProgress";
+import ErrorBoundary from "./components/common/ErrorBoundary";
+
+const About = lazy(() => import("./components/sections/About"));
+const Skills = lazy(() => import("./components/sections/Skills"));
+const Projects = lazy(() => import("./components/sections/Projects"));
 
 const Contact = lazy(() => import("./components/sections/Contact"));
 const Footer = lazy(() => import("./components/layout/Footer"));
@@ -22,35 +25,54 @@ function App() {
 
   return (
     <>
-      {/* Navbar */}
+      <a className="skip-content" href="#main-content">Skip to content</a>
+      <ReadingProgress />
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       {/* Main Content */}
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* Hero Section */}
         <Hero />
 
         {/* About Section */}
-        <About stats={stats} />
+        <section id="about" aria-label="About" className="section-padding relative overflow-hidden border-t border-default bg-surface">
+          <ErrorBoundary label="About">
+            <Suspense fallback={<div role="status" className="container-custom min-h-screen text-muted">Loading introduction…</div>}>
+              <About stats={stats} />
+            </Suspense>
+          </ErrorBoundary>
+        </section>
 
         {/* Skills Section */}
-        <Skills />
+        <section id="skills" aria-label="Skills" className="section-padding relative overflow-hidden border-t border-default bg-background">
+          <ErrorBoundary label="Skills">
+            <Suspense fallback={<div role="status" className="container-custom min-h-screen text-muted">Loading skills…</div>}>
+              <Skills />
+            </Suspense>
+          </ErrorBoundary>
+        </section>
 
         {/* Projects Section */}
-        <Projects />
+        <section id="projects" aria-label="Projects" className="section-padding relative overflow-hidden border-t border-default bg-surface">
+          <ErrorBoundary label="Projects">
+            <Suspense fallback={<div role="status" className="container-custom min-h-screen text-muted">Loading projects…</div>}>
+              <Projects />
+            </Suspense>
+          </ErrorBoundary>
+        </section>
 
-        <Coding stats={stats} retry={retry} />
-        <Education />
-        <Career />
+        <ErrorBoundary label="Coding activity"><Coding stats={stats} retry={retry} /></ErrorBoundary>
+        <ErrorBoundary label="Education"><Education /></ErrorBoundary>
+        <ErrorBoundary label="Career"><Career /></ErrorBoundary>
 
         <section id="contact" aria-label="Contact" className="section-padding border-t border-default bg-background">
           <Suspense fallback={<div className="container-custom h-96 rounded-3xl bg-card motion-safe:animate-pulse" />}>
-            <Contact />
+            <ErrorBoundary label="Contact"><Contact /></ErrorBoundary>
           </Suspense>
         </section>
       </main>
       <Suspense fallback={null}>
-        <Footer />
+        <ErrorBoundary label="Footer"><Footer /></ErrorBoundary>
       </Suspense>
     </>
   );

@@ -13,17 +13,6 @@ import Reveal from "../common/Reveal";
 
 function About({ stats }) {
   return (
-    <section
-      id="about"
-      className="
-        section-padding
-        relative
-        overflow-hidden
-        border-t
-        border-default
-        bg-surface
-      "
-    >
       <div className="container-custom">
         {/* Section Heading */}
 
@@ -175,7 +164,6 @@ xl:gap-16
           />
         </Reveal>
       </div>
-    </section>
   );
 }
 

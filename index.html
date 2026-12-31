@@ -19,6 +19,10 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <style>
+      .boot { padding: 20vh 1rem; text-align: center; font: 1rem system-ui; }
+      html[data-theme="dark"] { color-scheme: dark; background: #080b12; color: #f8fafc; }
+    </style>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
 
@@ -26,14 +30,22 @@
 
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="stylesheet" media="print" id="portfolio-fonts"
     />
+    <script>
+      const fonts = document.getElementById("portfolio-fonts");
+      if (fonts.sheet) fonts.media = "all";
+      else fonts.addEventListener("load", () => { fonts.media = "all"; }, { once: true });
+    </script>
 
     <!-- portfolio:seo -->
     <link rel="preload" as="image" href="/images/profile.webp" fetchpriority="high" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div role="status" class="boot">Dipan Pramanik · Loading portfolio…</div>
+    </div>
+    <noscript>Enable JavaScript to explore the portfolio or <a href="/resume/Dipan-Pramanik-Resume.pdf">read my resume</a>.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

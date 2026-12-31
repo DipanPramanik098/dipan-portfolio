@@ -5,6 +5,7 @@ function HamburgerButton({ isOpen, onToggle, buttonRef }) {
       type="button"
       onClick={onToggle}
       aria-label={isOpen ? "Close menu" : "Open menu"}
+      aria-controls={isOpen ? "mobile-menu" : undefined}
       aria-expanded={isOpen}
       className="
         flex
