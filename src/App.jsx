@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import Coding from "./components/sections/Coding";
 import Career from "./components/sections/Career";
 import Education from "./components/sections/Education";
@@ -11,20 +12,13 @@ import About from "./components/sections/About";
 import Skills from "./components/sections/Skills";
 import Projects from "./components/sections/Projects";
 
-import { navigationLinks } from "./data/navigation";
-
-const completedSections = ["home", "about", "skills", "projects", "coding", "education",
-  "experience", "achievements",
-];
+const Contact = lazy(() => import("./components/sections/Contact"));
+const Footer = lazy(() => import("./components/layout/Footer"));
 
 function App() {
   const { theme, toggleTheme } = useTheme();
 
   const { stats, retry } = useCoding();
-
-  const temporarySections = navigationLinks.filter(
-    (link) => link.visible && !completedSections.includes(link.id)
-  );
 
   return (
     <>
@@ -49,25 +43,15 @@ function App() {
         <Education />
         <Career />
 
-        {/* Temporary Sections */}
-        {temporarySections.map((section, index) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className={`
-                            flex
-                            min-h-screen
-                            items-center
-                            justify-center
-                            border-t
-                            border-default
-                            ${index % 2 === 0 ? "bg-background" : "bg-surface"}
-                        `}
-          >
-            <h2 className="section-title">{section.label}</h2>
-          </section>
-        ))}
+        <section id="contact" aria-label="Contact" className="section-padding border-t border-default bg-background">
+          <Suspense fallback={<div className="container-custom h-96 rounded-3xl bg-card motion-safe:animate-pulse" />}>
+            <Contact />
+          </Suspense>
+        </section>
       </main>
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </>
   );
 }

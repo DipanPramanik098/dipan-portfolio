@@ -5,11 +5,13 @@ import SearchBar from "../ui/SearchBar";
 
 import ProjectCard from "../projects/ProjectCard";
 import ProjectFilters from "../projects/ProjectFilters";
-import ProjectModal from "../projects/ProjectModal";
+import { lazy, Suspense } from "react";
 
 import useProjects from "../../hooks/useProjects";
 
 import { projects, getFeaturedProjects } from "../../data/projects";
+
+const ProjectModal = lazy(() => import("../projects/ProjectModal"));
 
 function Projects() {
   const {
@@ -267,7 +269,9 @@ function Projects() {
 
       {/* Project Details Modal */}
       {selectedProject && (
-        <ProjectModal key={selectedProject.id} project={selectedProject} onClose={closeProject} />
+        <Suspense fallback={<p role="status" className="sr-only">Loading project details</p>}>
+          <ProjectModal key={selectedProject.id} project={selectedProject} onClose={closeProject} />
+        </Suspense>
       )}
     </section>
   );
