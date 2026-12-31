@@ -4,16 +4,17 @@ import Navbar from "./components/layout/Navbar";
 
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
+import Skills from "./components/sections/Skills";
 
 import { navigationLinks } from "./data/navigation";
 
-const completedSections = ["home", "about"];
+const completedSections = ["home", "about", "skills"];
 
 function App() {
   const { theme, toggleTheme } = useTheme();
 
   const temporarySections = navigationLinks.filter(
-    (link) => link.visible && !completedSections.includes(link.id),
+    (link) => link.visible && !completedSections.includes(link.id)
   );
 
   return (
@@ -31,6 +32,9 @@ function App() {
         {/* About Section */}
         <About />
 
+        {/* Skills Section */}
+        <Skills />
+
         {/* Temporary Sections */}
 
         {temporarySections.map((section, index) => (
@@ -44,7 +48,7 @@ function App() {
               justify-center
               border-t
               border-default
-              ${index % 2 === 0 ? "bg-background" : "bg-surface"}
+              ${index % 2 === 0 ? "bg-surface" : "bg-background"}
             `}
           >
             <h2 className="section-title">{section.label}</h2>

@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "validate": "node scripts/validateData.js",
+    "validate": "node scripts/validateData.js && node scripts/validateNotes.js",
     "check": "npm run lint && npm run validate && npm run build"
   },
   "dependencies": {
