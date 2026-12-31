@@ -1,3 +1,5 @@
+import process from "node:process"
+import { portfolioSeo } from "./scripts/seo.js"
 import coding from './api/coding.js'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -18,5 +20,5 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
-  plugins: [codingPlugin, react(), tailwindcss()],
+  plugins: [portfolioSeo(process.env), codingPlugin, react(), tailwindcss()],
 })
