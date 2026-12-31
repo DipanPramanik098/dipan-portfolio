@@ -1,4 +1,25 @@
 export const experiences = [
+    {
+        id: "edunet-frontend-2025",
+        company: "Edunet Foundation",
+        role: "Front End Web Development Intern",
+        type: "Internship",
+        location: "",
+        workMode: "",
+        startDate: "2025-08",
+        endDate: "2025-09",
+        logo: "",
+        website: "",
+        description: "Built role-based dashboards during a six-week internship with Edunet Foundation and AICTE.",
+        responsibilities: [
+            "Created dashboard views for different user roles.",
+            "Used React Context to share authentication state across components.",
+            "Persisted application state across page reloads with localStorage.",
+        ],
+        achievements: [],
+        techStack: ["React.js", "JavaScript"],
+        certificate: "",
+    },
     /*
     {
       id: "company-name-sde",

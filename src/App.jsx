@@ -1,4 +1,5 @@
 import Coding from "./components/sections/Coding";
+import Career from "./components/sections/Career";
 import Education from "./components/sections/Education";
 import useCoding from "./hooks/useCoding";
 import useTheme from "./hooks/useTheme";
@@ -12,7 +13,9 @@ import Projects from "./components/sections/Projects";
 
 import { navigationLinks } from "./data/navigation";
 
-const completedSections = ["home", "about", "skills", "projects", "coding", "education"];
+const completedSections = ["home", "about", "skills", "projects", "coding", "education",
+  "experience", "achievements",
+];
 
 function App() {
   const { theme, toggleTheme } = useTheme();
@@ -44,6 +47,7 @@ function App() {
 
         <Coding stats={stats} retry={retry} />
         <Education />
+        <Career />
 
         {/* Temporary Sections */}
         {temporarySections.map((section, index) => (
