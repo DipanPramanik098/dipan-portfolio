@@ -44,3 +44,30 @@ test("Preload responsive portrait candidates without fetching a second full-size
     assert.ok(existsSync("public" + path), path);
   }
 });
+
+test("Production exposes one WebSite with the same identity as the profile", () => {
+  const { head } = metadata(production, true);
+  const nodes = [...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1]));
+  const sites = nodes.filter(node => node["@type"] === "WebSite");
+  assert.equal(sites.length, 1);
+  const [site] = sites;
+  const profile = nodes.find(node => node["@type"] === "ProfilePage");
+  assert.equal(site.name, profile.mainEntity.name);
+  assert.equal(site.url, "https://portfolio.example/");
+  assert.equal(profile.isPartOf["@id"], site.url + "#website");
+  assert.equal(profile.isPartOf["@id"], site["@id"]);
+  assert.ok(head.includes(`property="og:site_name" content="${site.name}"`));
+  assert.ok(head.includes(`<title>${site.name} | ${profile.mainEntity.jobTitle}</title>`));
+  assert.ok(!metadata({ ...production, VERCEL_ENV: "preview" }, true).head.includes('"@type":"WebSite"'));
+  assert.ok(!metadata({}, false).head.includes('"@type":"WebSite"'));
+});
+
+test("The homepage links to a square 96px PNG favicon", async () => {
+  const { readFileSync } = await import("node:fs");
+  assert.match(readFileSync("index.html", "utf8"), /rel="icon"[^>]*href="\/favicon\.png"/);
+  const icon = readFileSync("public/favicon.png");
+  assert.equal(icon.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(icon.readUInt32BE(16), 96);
+  assert.equal(icon.readUInt32BE(20), 96);
+});

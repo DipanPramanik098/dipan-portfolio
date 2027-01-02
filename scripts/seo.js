@@ -27,10 +27,18 @@ export function metadata(env, building) {
   const title = name + " | " + personal.title;
   const description = "Explore " + name + "’s full-stack projects, Java problem solving, machine learning work, and coding activity. View his resume or get in touch.";
   const links = [...socialLinks.map(s => s.url), ...getActiveProfiles().map(p => getProfileUrl(p.id))];
+  const website = indexable ? {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": home + "#website",
+    name,
+    url: home,
+  } : null;
   const schema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     name: title, description, url: home,
+    isPartOf: website ? { "@id": website["@id"] } : undefined,
     mainEntity: {
       "@type": "Person", name, url: home, jobTitle: personal.title,
       image: home ? new URL(personal.profileImage, home).href : undefined,
@@ -51,6 +59,9 @@ export function metadata(env, building) {
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
     `<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`,
   ];
+  if (website) {
+    head.push(`<script type="application/ld+json">${JSON.stringify(website).replaceAll("<", "\\u003c")}</script>`);
+  }
   const sources = portraitSources(personal.profileImage);
   if (sources) {
     head.push(`<link rel="preload" as="image" imagesrcset="${sources}" imagesizes="${portraitSizes}" fetchpriority="high">`);
